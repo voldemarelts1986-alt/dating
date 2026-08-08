@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff2ed">
+  <title>Свидание? ❤️</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <div class="ambient ambient-a">♡</div>
+    <div class="ambient ambient-b">✦</div>
+    <div class="ambient ambient-c">♡</div>
+    <div id="hearts" class="hearts" aria-hidden="true"></div>
+
+    <main class="story" aria-live="polite">
+      <section class="screen active" data-step="1">
+        <div class="progress"><span class="active">1 / 5</span></div>
+        <div class="hero two-col">
+          <div class="hero-copy">
+            <div class="eyebrow">маленькое приглашение специально для тебя</div>
+            <h1>Ты пойдёшь<br>со мной на<br>свидание?</h1>
+            <p class="lead">Я немного волнуюсь… но очень надеюсь на один конкретный ответ ❤️</p>
+            <div class="choice-actions">
+              <button class="btn primary" id="yesBtn">Да ❤️</button>
+              <button class="btn secondary runaway" id="noBtn">Нет</button>
+            </div>
+          </div>
+          <div class="scene-card">
+            <img src="/assets/scene-invite.jpg" alt="Два милых лисёнка на свидании">
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-step="2">
+        <div class="progress"><span>2 / 5</span></div>
+        <div class="panel two-col flowers-layout">
+          <div class="scene-card">
+            <img src="/assets/scene-flowers.jpg" alt="Лисёнок с букетом">
+          </div>
+          <div class="content">
+            <div class="eyebrow">теперь важная деталь</div>
+            <h2>Какие цветы ты любишь? 🌷</h2>
+            <p class="sub">Выбирай один или несколько вариантов</p>
+            <div class="option-grid flower-grid" id="flowerOptions"></div>
+            <label class="field-label" for="customFlowers">Или напиши свои любимые цветы…</label>
+            <textarea id="customFlowers" class="text-input" rows="2" placeholder="Напиши здесь…"></textarea>
+            <button class="btn primary full" id="flowersNext">Запомнил ❤️</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-step="3">
+        <div class="progress"><span>3 / 5</span></div>
+        <div class="content wide">
+          <div class="eyebrow">самое интересное</div>
+          <h2>А чем займёмся на свидании? 😊</h2>
+          <p class="sub">Можно выбрать несколько вариантов ❤️</p>
+          <div class="activity-grid" id="activityOptions"></div>
+          <button class="btn primary plan-btn" id="activitiesNext">Отличный план ❤️</button>
+        </div>
+      </section>
+
+      <section class="screen" data-step="4">
+        <div class="progress"><span>4 / 5</span></div>
+        <div class="panel two-col date-layout">
+          <div class="scene-card">
+            <img src="/assets/scene-date.jpg" alt="Лисички планируют встречу">
+          </div>
+          <div class="content">
+            <div class="eyebrow">последний шаг</div>
+            <h2>Тогда осталось решить самое главное…</h2>
+            <p class="sub">Когда и где встретимся? ❤️</p>
+            <div class="form-stack">
+              <label>Дата
+                <input id="date" class="text-input" type="date">
+              </label>
+              <label>Время
+                <input id="time" class="text-input" type="time">
+              </label>
+              <label>Место встречи
+                <input id="location" class="text-input" type="text" placeholder="Например: любимое кафе, парк или место, которое ты выберешь">
+              </label>
+              <label>Есть пожелания? 😊
+                <textarea id="wishes" class="text-input" rows="3" placeholder="Напиши здесь всё, что хочется…"></textarea>
+              </label>
+            </div>
+            <p id="submitStatus" class="status" role="status"></p>
+            <button class="btn primary full" id="submitBtn">Всё готово ❤️</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen final-screen" data-step="5">
+        <div class="progress"><span>5 / 5</span></div>
+        <div class="final-layout">
+          <div class="content final-copy">
+            <div class="eyebrow">свидание официально запланировано</div>
+            <h2>Спасибо, что согласилась ❤️</h2>
+            <p class="lead">Тогда до скорой встречи!</p>
+            <p class="sub">Я уже жду нашу встречу 😊</p>
+          </div>
+          <div class="scene-card final-scene">
+            <img src="/assets/scene-final.jpg" alt="Счастливые лисички вместе">
+          </div>
+          <aside class="summary" id="summary">
+            <h3>Наш план:</h3>
+            <div id="summaryItems"></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="alert"></div>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

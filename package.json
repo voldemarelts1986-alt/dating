@@ -1,0 +1,12 @@
+{
+  "name": "romantic-date-invite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Романтическое интерактивное приглашение на свидание с лисичками",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
